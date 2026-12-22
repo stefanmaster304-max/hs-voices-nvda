@@ -1,0 +1,26 @@
+name: Package release from built artifact
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: hsvoices-addon
+          run-id: 51060146909
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Refresh driver inside the add-on and repackage
+        run: |
+          mkdir -p pkg && cd pkg && unzip -oq ../hsvoices-0.1.0.nvda-addon
+          cp ../addon/synthDrivers/hsvoices/__init__.py synthDrivers/hsvoices/__init__.py
+          zip -qr ../hsvoices-0.1.0.nvda-addon .
+          cd .. && ls -la hsvoices-0.1.0.nvda-addon
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          files: hsvoices-0.1.0.nvda-addon
