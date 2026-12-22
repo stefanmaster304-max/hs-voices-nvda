@@ -25,7 +25,7 @@ jobs:
       - name: Clone RHVoice upstream and HS Voices (pause patch + data source)
         shell: pwsh
         run: |
-          git clone --depth 1 https://github.com/RHVoice/RHVoice.git upstream
+          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/RHVoice/RHVoice.git upstream
           git clone --depth 1 https://github.com/stefanmaster304-max/hs-voices.git hs
       - name: Apply HS pause patch to the engine
         shell: pwsh
