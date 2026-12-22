@@ -563,7 +563,17 @@ class SynthDriver(SynthDriver):
         return (lang1[1] == lang2[1])
 
     def __get_resource_paths(self):
-        return [HS_DATA_DIR.encode("utf-8")]
+        # The engine expects each resource path to be a language or voice
+        # directory itself (containing language.info / voice.info).
+        paths = []
+        for kind in ("languages", "voices"):
+            parent = os.path.join(HS_DATA_DIR, kind)
+            if os.path.isdir(parent):
+                for name in sorted(os.listdir(parent)):
+                    full = os.path.join(parent, name)
+                    if os.path.isdir(full):
+                        paths.append(full.encode("utf-8"))
+        return paths
 
     def __init__(self):
         os.makedirs(config_path, exist_ok=True)
