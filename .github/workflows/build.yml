@@ -44,7 +44,7 @@ jobs:
       - name: Build RHVoice.dll (${{ matrix.arch }})
         shell: pwsh
         run: |
-          cmake -S upstream -B build -A ${{ matrix.cmake_arch }} -DWITH_DATA=OFF -DENABLE_SONIC=OFF -DCMAKE_BUILD_TYPE=Release "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+          cmake -S upstream -B build -A ${{ matrix.cmake_arch }} -DWITH_DATA=OFF -DENABLE_SONIC=OFF -DCMAKE_BUILD_TYPE=Release "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DCMAKE_C_FLAGS=/D_CRT_SECURE_NO_WARNINGS" "-DCMAKE_CXX_FLAGS=/D_CRT_SECURE_NO_WARNINGS"
           cmake --build build --config Release --target RHVoice
           New-Item -ItemType Directory -Force out | Out-Null
           $dll = Get-ChildItem build -Recurse -Filter RHVoice.dll | Select-Object -First 1
