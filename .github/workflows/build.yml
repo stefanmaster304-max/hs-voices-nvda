@@ -65,6 +65,8 @@ jobs:
           $version = (Select-String -Path "$pkg/manifest.ini" -Pattern "^version = (.+)$").Matches[0].Groups[1].Value.Trim()
           python tools/validate_manifest.py "$pkg/manifest.ini"
           if ($LASTEXITCODE -ne 0) { throw "manifest.ini invalid; NVDA would reject this package" }
+          python tools/validate_driver.py "$pkg/synthDrivers/hsvoices/__init__.py"
+          if ($LASTEXITCODE -ne 0) { throw "synth driver does not import like NVDA discovery; it would not appear in the synthesizer list" }
           Compress-Archive -Path "$pkg/*" -DestinationPath "hsvoices-$version.nvda-addon.zip"
           Rename-Item "hsvoices-$version.nvda-addon.zip" "hsvoices-$version.nvda-addon"
           Get-Item "hsvoices-$version.nvda-addon" | Select-Object Name, Length

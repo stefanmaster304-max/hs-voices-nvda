@@ -51,6 +51,7 @@ from speech.commands import (
 )
 import languageHandler
 import addonHandler
+from autoSettingsUtils.driverSetting import NumericDriverSetting
 
 import addonAPIVersion
 api_version = addonAPIVersion.CURRENT
@@ -534,7 +535,16 @@ class SynthDriver(SynthDriver):
         SynthDriver.RateBoostSetting(),
         SynthDriver.PitchSetting(),
         SynthDriver.VolumeSetting(),
-        SynthDriver.NumericDriverSetting("pausePercent", "Pausas (porcentagem do normal)", minStep=5)
+        NumericDriverSetting(
+            "pausePercent",
+            "Pausas (porcentagem do normal)",
+            availableInSettingsRing=True,
+            defaultVal=60,
+            minVal=30,
+            maxVal=100,
+            minStep=5,
+            displayName="Pausas",
+        )
     ]
 
     supportedCommands = {
