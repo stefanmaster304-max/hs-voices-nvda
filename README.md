@@ -1,0 +1,30 @@
+# HS Voices para NVDA
+
+Complemento do NVDA com as vozes abertas em português do projeto HS Voices,
+tudo embutido num pacote só: **Luna** e **Letícia** (HTS), idioma pt-BR e o
+motor RHVoice (DLL x86 e x64, para NVDA antigo e novo).
+
+- Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume
+  e **pausas** (porcentagem do normal, já encurtadas por padrão em 60% —
+  encurta só os silêncios, sem mexer no jeito de falar).
+- Dicionário padrão HS aplicado automaticamente.
+- Verificação automática de atualização pelo GitHub, uma vez por dia, com
+  oferta de baixar e instalar a nova versão.
+
+## Instalar
+
+Baixe o arquivo `.nvda-addon` da release mais recente e abra com o NVDA.
+Depois, em NVDA → Preferências → Configurações → Voz, escolha o
+sintetizador **HS Voices**.
+
+## Compilar
+
+O GitHub Actions compila a DLL (x86 + x64) a partir do RHVoice com o patch
+de pausas do HS Voices e empacota o `.nvda-addon` com as vozes vindas do
+repositório do aplicativo Android. Tags `v*` publicam release.
+
+## Licenças
+
+GPL-3.0-or-later. Créditos completos em [CREDITOS.md](CREDITOS.md):
+RHVoice (Olga Yakovleva e equipe), Luna/LuaNovaDataset (MIT) e
+Letícia-F123 (Olga Yakovleva e Fernando H. F. Botelho, CC BY-SA 4.0).
