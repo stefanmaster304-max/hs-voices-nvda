@@ -5,7 +5,7 @@ tudo embutido num pacote só: **Luna** e **Letícia** (HTS), idioma pt-BR e o
 motor RHVoice (DLL x86 e x64, para NVDA antigo e novo).
 
 - Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume
-  e **pausas** (porcentagem do normal, já encurtadas por padrão em 60% —
+  e **pausas** (porcentagem do normal, já encurtadas por padrão em 54% —
   encurta só os silêncios, sem mexer no jeito de falar).
 - Dicionário padrão HS aplicado automaticamente.
 - Verificação automática de atualização pelo GitHub, uma vez por dia, com
