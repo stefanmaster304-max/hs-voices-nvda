@@ -1,0 +1,21 @@
+name: Repackage fixed manifest release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  repackage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download 0.1.0 package and fix manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.1.0 --repo "$GITHUB_REPOSITORY" --pattern "hsvoices-0.1.0.nvda-addon"
+          mkdir -p pkg && cd pkg && unzip -oq ../hsvoices-0.1.0.nvda-addon
+          cp ../addon/manifest.ini manifest.ini
+          grep -E "^(version|minimumNVDAVersion|lastTestedNVDAVersion)" manifest.ini
+          zip -qr ../hsvoices-0.1.1.nvda-addon .
+          cd .. && ls -la hsvoices-0.1.1.nvda-addon
+          gh release upload v0.1.1 hsvoices-0.1.1.nvda-addon --repo "$GITHUB_REPOSITORY" --clobber
