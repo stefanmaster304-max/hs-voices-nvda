@@ -10,19 +10,17 @@ permissions:
   contents: write
 
 jobs:
-  dll:
-    name: DLL ${{ matrix.arch }}
+  build:
+    name: Build DLLs and package .nvda-addon
     runs-on: windows-latest
-    strategy:
-      matrix:
-        include:
-          - arch: x86
-            cmake_arch: Win32
-          - arch: x64
-            cmake_arch: x64
     steps:
       - uses: actions/checkout@v4
-      - name: Clone RHVoice upstream and HS Voices (pause patch + data source)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pip lxml scons
+      - name: Clone RHVoice upstream and HS Voices (pause patch + data)
         shell: pwsh
         run: |
           git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/RHVoice/RHVoice.git upstream
@@ -41,39 +39,21 @@ jobs:
           $h = $h -replace "int flags;\s*\} RHVoice_synth_params;", "int flags;`n    /* HS Voices: scales only silence (pau) durations; 0 or 1 = normal. */`n    double pause_factor;`n  } RHVoice_synth_params;"
           Set-Content upstream/src/include/RHVoice.h $h
           Select-String -Path upstream/src/include/RHVoice.h -Pattern pause_factor
-      - name: Build RHVoice.dll (${{ matrix.arch }})
+      - name: Build RHVoice.dll x86 + x64 with SCons (upstream Windows route)
         shell: pwsh
+        working-directory: upstream
         run: |
-          cmake -S upstream -B build -A ${{ matrix.cmake_arch }} -DWITH_DATA=OFF -DENABLE_SONIC=OFF -DCMAKE_BUILD_TYPE=Release "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DCMAKE_C_FLAGS=/D_CRT_SECURE_NO_WARNINGS" "-DCMAKE_CXX_FLAGS=/D_CRT_SECURE_NO_WARNINGS"
-          cmake --build build --config Release --target RHVoice
-          New-Item -ItemType Directory -Force out | Out-Null
-          $dll = Get-ChildItem build -Recurse -Filter RHVoice.dll | Select-Object -First 1
-          Copy-Item $dll.FullName out/RHVoice.dll
-          Get-Item out/RHVoice.dll | Select-Object Name, Length
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dll-${{ matrix.arch }}
-          path: out/RHVoice.dll
-
-  addon:
-    name: Package .nvda-addon
-    needs: dll
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          path: dlls
+          scons -j2
+          Get-ChildItem build -Recurse -Filter RHVoice.dll | Select-Object FullName, Length
       - name: Assemble add-on with embedded Luna + Leticia + pt-BR
         shell: pwsh
         run: |
-          git clone --depth 1 https://github.com/stefanmaster304-max/hs-voices.git hs
           $pkg = "pkg"
           Copy-Item addon $pkg -Recurse
           $drv = "$pkg/synthDrivers/hsvoices"
           New-Item -ItemType Directory -Force "$drv/lib/x86", "$drv/lib/x64", "$drv/data/languages", "$drv/data/voices" | Out-Null
-          Copy-Item dlls/dll-x86/RHVoice.dll "$drv/lib/x86/RHVoice.dll"
-          Copy-Item dlls/dll-x64/RHVoice.dll "$drv/lib/x64/RHVoice.dll"
+          Copy-Item upstream/build/windows/x86/lib/RHVoice.dll "$drv/lib/x86/RHVoice.dll"
+          Copy-Item upstream/build/windows/x86_64/lib/RHVoice.dll "$drv/lib/x64/RHVoice.dll"
           Copy-Item hs/app/src/main/assets/languages/Brazilian-Portuguese "$drv/data/languages/Brazilian-Portuguese" -Recurse
           Copy-Item hs/app/src/main/assets/voices/luna "$drv/data/voices/luna" -Recurse
           Copy-Item hs/app/src/main/assets/voices/leticia "$drv/data/voices/leticia" -Recurse
@@ -86,7 +66,6 @@ jobs:
           Compress-Archive -Path "$pkg/*" -DestinationPath "hsvoices-$version.nvda-addon.zip"
           Rename-Item "hsvoices-$version.nvda-addon.zip" "hsvoices-$version.nvda-addon"
           Get-Item "hsvoices-$version.nvda-addon" | Select-Object Name, Length
-          "ADDON_FILE=hsvoices-$version.nvda-addon" >> $env:GITHUB_ENV
       - uses: actions/upload-artifact@v4
         with:
           name: hsvoices-addon
