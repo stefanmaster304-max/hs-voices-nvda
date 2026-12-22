@@ -517,10 +517,17 @@ def _load_hs_dictionary():
 
 
 _HS_DICT_PATTERN, _HS_DICT = _load_hs_dictionary()
+# First word of every entry, for a cheap presence check: most utterances
+# contain no dictionary word, so the big regex only runs when needed.
+_HS_DICT_FIRST_WORDS = {w.split()[0].split("-")[0] for w in _HS_DICT}
+_HS_WORD_RE = re.compile(r"[\w\u00c0-\u00ff]+")
 
 
 def _apply_hs_dictionary(text):
     if _HS_DICT_PATTERN is None:
+        return text
+    if not any(w.lower() in _HS_DICT_FIRST_WORDS
+               for w in _HS_WORD_RE.findall(text)):
         return text
     return _HS_DICT_PATTERN.sub(lambda m: _HS_DICT[m.group(1).lower()], text)
 
