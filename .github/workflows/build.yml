@@ -60,7 +60,7 @@ jobs:
           Copy-Item README.md, LICENSE.md, CREDITOS.md $pkg
           if ($env:GITHUB_REF -like "refs/tags/v*") {
             $version = $env:GITHUB_REF -replace "refs/tags/v", ""
-            (Get-Content "$pkg/manifest.ini" -Raw) -replace "version = .*", "version = $version" | Set-Content "$pkg/manifest.ini"
+            (Get-Content "$pkg/manifest.ini" -Raw) -replace "(?m)^version = .*$", "version = $version" | Set-Content "$pkg/manifest.ini"
           }
           $version = (Select-String -Path "$pkg/manifest.ini" -Pattern "^version = (.+)$").Matches[0].Groups[1].Value.Trim()
           Compress-Archive -Path "$pkg/*" -DestinationPath "hsvoices-$version.nvda-addon.zip"
