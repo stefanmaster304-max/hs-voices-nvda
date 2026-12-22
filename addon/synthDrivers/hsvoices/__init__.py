@@ -407,7 +407,7 @@ class SpeakText:
             punctuation_list=None,
             capitals_mode=RHVoice_capitals_mode.default,
             flags=0,
-            pause_factor=0.6
+            pause_factor=0.54
         )
 
     def set_rate(self, rate):
@@ -539,7 +539,7 @@ class SynthDriver(SynthDriver):
             "pausePercent",
             "Pausas (porcentagem do normal)",
             availableInSettingsRing=True,
-            defaultVal=60,
+            defaultVal=54,
             minVal=30,
             maxVal=100,
             minStep=5,
@@ -651,7 +651,7 @@ class SynthDriver(SynthDriver):
         self.__pitch = 50
         self.__volume = 50
         self.__rate_boost = False
-        self.__pause_percent = 60
+        self.__pause_percent = 54
         self.__tts_queue = queue.Queue()
         self.__tts_thread = TTSThread(self.__tts_queue)
         self.__tts_thread.start()
