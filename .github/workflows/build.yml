@@ -51,7 +51,7 @@ jobs:
         run: |
           scons -j2
           Get-ChildItem build -Recurse -Filter RHVoice.dll | Select-Object FullName, Length
-      - name: Assemble add-on with embedded Beatriz + Luna + Leticia + pt-BR
+      - name: Assemble add-on with embedded Beatriz + Leticia + Rafael + pt-BR
         shell: pwsh
         run: |
           $pkg = "pkg"
@@ -61,7 +61,6 @@ jobs:
           Copy-Item upstream/build/windows/x86/lib/RHVoice.dll "$drv/lib/x86/RHVoice.dll"
           Copy-Item upstream/build/windows/x86_64/lib/RHVoice.dll "$drv/lib/x64/RHVoice.dll"
           Copy-Item hs/app/src/main/assets/languages/Brazilian-Portuguese "$drv/data/languages/Brazilian-Portuguese" -Recurse
-          Copy-Item hs/app/src/main/assets/voices/luna "$drv/data/voices/luna" -Recurse
           Copy-Item hs/app/src/main/assets/voices/leticia "$drv/data/voices/leticia" -Recurse
           Copy-Item hs/app/src/main/assets/voices/beatriz "$drv/data/voices/beatriz" -Recurse
           Copy-Item hs/app/src/main/assets/voices/rafael "$drv/data/voices/rafael" -Recurse
