@@ -1,7 +1,7 @@
 # HS Voices para NVDA
 
 Complemento do NVDA com as vozes abertas em português do projeto HS Voices,
-tudo embutido num pacote só: **Luna** e **Letícia** (HTS), idioma pt-BR e o
+tudo embutido num pacote só: **Luna**, **Letícia** e **Beatriz** (HTS), com o volume das três igualado por medição,, idioma pt-BR e o
 motor RHVoice (DLL x86 e x64, para NVDA antigo e novo).
 
 - Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume
@@ -26,5 +26,6 @@ repositório do aplicativo Android. Tags `v*` publicam release.
 ## Licenças
 
 GPL-3.0-or-later. Créditos completos em [CREDITOS.md](CREDITOS.md):
-RHVoice (Olga Yakovleva e equipe), Luna/LuaNovaDataset (MIT) e
-Letícia-F123 (Olga Yakovleva e Fernando H. F. Botelho, CC BY-SA 4.0).
+RHVoice (Olga Yakovleva e equipe), Luna/LuaNovaDataset (MIT),
+Letícia-F123 (Olga Yakovleva e Fernando H. F. Botelho, CC BY-SA 4.0) e
+Beatriz (corpus sintético Kokoro pt-BR Canora, Apache-2.0).

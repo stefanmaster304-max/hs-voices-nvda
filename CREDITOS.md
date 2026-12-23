@@ -8,6 +8,9 @@
   sintética pt-BR, sem clonagem de pessoa real.
 - **Letícia (Letícia-F123)**: Olga Yakovleva e Fernando H. F. Botelho,
   CC BY-SA 4.0. A voz continua sob CC BY-SA dentro do pacote.
+- **Beatriz**: voz HTS treinada pela equipe HS Voices a partir de corpus
+  sintético gerado com a voz Beatriz do Kokoro pt-BR (Canora), Apache-2.0,
+  sem clonagem de pessoa real.
 - **Idioma pt-BR**: dados do RHVoice/F123, com os créditos originais.
 - **HS Voices**: Jardel e Pablo Henrique Silva (diretores), Ana
   (programação). Projeto Projetos HS.

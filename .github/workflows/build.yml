@@ -45,7 +45,7 @@ jobs:
         run: |
           scons -j2
           Get-ChildItem build -Recurse -Filter RHVoice.dll | Select-Object FullName, Length
-      - name: Assemble add-on with embedded Luna + Leticia + pt-BR
+      - name: Assemble add-on with embedded Luna + Leticia + Beatriz + pt-BR
         shell: pwsh
         run: |
           $pkg = "pkg"
@@ -57,6 +57,7 @@ jobs:
           Copy-Item hs/app/src/main/assets/languages/Brazilian-Portuguese "$drv/data/languages/Brazilian-Portuguese" -Recurse
           Copy-Item hs/app/src/main/assets/voices/luna "$drv/data/voices/luna" -Recurse
           Copy-Item hs/app/src/main/assets/voices/leticia "$drv/data/voices/leticia" -Recurse
+          Copy-Item hs/app/src/main/assets/voices/beatriz "$drv/data/voices/beatriz" -Recurse
           Copy-Item README.md, LICENSE.md, CREDITOS.md $pkg
           if ($env:GITHUB_REF -like "refs/tags/v*") {
             $version = $env:GITHUB_REF -replace "refs/tags/v", ""
