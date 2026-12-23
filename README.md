@@ -7,9 +7,14 @@ motor RHVoice (DLL x86 e x64, para NVDA antigo e novo).
 - Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume
   e **pausas** (porcentagem do normal, já encurtadas por padrão em 54% —
   encurta só os silêncios, sem mexer no jeito de falar).
-- Dicionário padrão HS aplicado automaticamente.
+- Sem dicionário padrão: o dicionário é do usuário, igual ao aplicativo
+  Android. No menu Ferramentas → HS Voices → Meu dicionário dá para
+  adicionar, editar e remover entradas e importar/exportar arquivos .hs;
+  o dicionário fica na pasta de configuração do NVDA e atualizações do
+  complemento nunca o apagam.
 - Verificação automática de atualização pelo GitHub, uma vez por dia, com
-  oferta de baixar e instalar a nova versão.
+  oferta de baixar e instalar a nova versão, e botão manual em
+  Ferramentas → HS Voices → Verificar atualizações.
 
 ## Instalar
 

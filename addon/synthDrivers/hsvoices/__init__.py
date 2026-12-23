@@ -1,7 +1,8 @@
 # Copyright (C) 2010, 2011, 2012, 2013, 2018, 2019  Olga Yakovleva <yakovleva.o.v@gmail.com>
 # Copyright (C) 2019, 2023, 2025  Beka Gozalishvili <beqaprogger@gmail.com>
 # Copyright (C) 2022 Alexander Linkov <kvark128@yandex.ru>
-# HS Voices adaptation (embedded Luna + Leticia, short pauses, HS dictionary,
+# HS Voices adaptation (embedded Luna + Leticia + Beatriz, short pauses,
+# user dictionary,
 # GitHub update check): Jardel, Pablo Henrique Silva and Ana, 2026.
 # Forked from the official RHVoice NVDA driver, GPL-3.0-or-later as above.
 
@@ -496,22 +497,36 @@ class SsmlConverter(speechXml.SsmlConverter):
         return speechXml.SetAttrCommand("voice", "xml:lang", lang)
 
 
+def _user_dictionary_path():
+    # The dictionary belongs to the user (Jardel's decision, same as the
+    # Android app): no shipped default dictionary. It lives in the NVDA
+    # user config folder, outside the add-on, so updates never touch it.
+    try:
+        base = globalVars.appArgs.configPath
+    except Exception:
+        base = module_dir
+    return os.path.join(base, "hsvoices", "meu-dicionario.hs")
+
+
 def _load_hs_dictionary():
     entries = {}
     try:
-        with open(os.path.join(module_dir, "hs-padrao.hs"), encoding="utf-8") as f:
+        with open(_user_dictionary_path(), encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
-                if not line or line.startswith(";") or "=" not in line:
+                if not line or line.startswith(";") or line.startswith("#") or "=" not in line:
                     continue
                 word, pron = line.split("=", 1)
-                entries[word.strip().lower()] = pron.strip()
+                if word.strip() and pron.strip():
+                    entries[word.strip().lower()] = pron.strip()
+    except FileNotFoundError:
+        pass
     except Exception:
-        log.warning("HS Voices: could not load HS dictionary", exc_info=True)
+        log.warning("HS Voices: could not load user dictionary", exc_info=True)
     if not entries:
         return None, entries
     pattern = re.compile(
-        r"(?<![\wÀ-ÿ])(" + "|".join(re.escape(w) for w in sorted(entries, key=len, reverse=True)) + r")(?![\wÀ-ÿ])",
+        r"(?<![\w\u00c0-\u00ff])(" + "|".join(re.escape(w) for w in sorted(entries, key=len, reverse=True)) + r")(?![\w\u00c0-\u00ff])",
         re.IGNORECASE)
     return pattern, entries
 
@@ -521,16 +536,39 @@ _HS_DICT_PATTERN, _HS_DICT = _load_hs_dictionary()
 # contain no dictionary word, so the big regex only runs when needed.
 _HS_DICT_FIRST_WORDS = {w.split()[0].split("-")[0] for w in _HS_DICT}
 _HS_WORD_RE = re.compile(r"[\w\u00c0-\u00ff]+")
+_HS_DICT_MTIME = None
+_HS_DICT_LAST_CHECK = 0.0
+
+
+def _reload_dictionary_if_changed():
+    # Cheap: stat at most every 2 seconds, reload only on mtime change,
+    # so edits in the Meu dicionario dialog apply without restarting NVDA.
+    global _HS_DICT_PATTERN, _HS_DICT, _HS_DICT_FIRST_WORDS
+    global _HS_DICT_MTIME, _HS_DICT_LAST_CHECK
+    import time
+    now = time.time()
+    if now - _HS_DICT_LAST_CHECK < 2.0:
+        return
+    _HS_DICT_LAST_CHECK = now
+    try:
+        mtime = os.path.getmtime(_user_dictionary_path())
+    except OSError:
+        mtime = None
+    if mtime == _HS_DICT_MTIME:
+        return
+    _HS_DICT_MTIME = mtime
+    _HS_DICT_PATTERN, _HS_DICT = _load_hs_dictionary()
+    _HS_DICT_FIRST_WORDS = {w.split()[0].split("-")[0] for w in _HS_DICT}
 
 
 def _apply_hs_dictionary(text):
+    _reload_dictionary_if_changed()
     if _HS_DICT_PATTERN is None:
         return text
     if not any(w.lower() in _HS_DICT_FIRST_WORDS
                for w in _HS_WORD_RE.findall(text)):
         return text
     return _HS_DICT_PATTERN.sub(lambda m: _HS_DICT[m.group(1).lower()], text)
-
 
 class SynthDriver(SynthDriver):
     name = "hsvoices"
