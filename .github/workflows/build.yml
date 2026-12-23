@@ -64,6 +64,7 @@ jobs:
           Copy-Item hs/app/src/main/assets/voices/luna "$drv/data/voices/luna" -Recurse
           Copy-Item hs/app/src/main/assets/voices/leticia "$drv/data/voices/leticia" -Recurse
           Copy-Item hs/app/src/main/assets/voices/beatriz "$drv/data/voices/beatriz" -Recurse
+          Copy-Item hs/app/src/main/assets/voices/rafael "$drv/data/voices/rafael" -Recurse
           Copy-Item README.md, LICENSE.md, CREDITOS.md $pkg
           if ($env:GITHUB_REF -like "refs/tags/v*") {
             $version = $env:GITHUB_REF -replace "refs/tags/v", ""
