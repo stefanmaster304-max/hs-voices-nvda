@@ -33,6 +33,7 @@ jobs:
           Copy-Item hs/native/include/core/params.hpp upstream/src/include/core/params.hpp -Force
           Copy-Item hs/native/include/core/str_hts_engine_impl.hpp upstream/src/include/core/str_hts_engine_impl.hpp -Force
           Copy-Item hs/native/include/core/utterance.hpp upstream/src/include/core/utterance.hpp -Force
+          Copy-Item hs/native/include/core/limiter.hpp upstream/src/include/core/limiter.hpp -Force
           Copy-Item native/lib.cpp upstream/src/lib/lib.cpp -Force
           Copy-Item native/lib.def upstream/src/lib/lib.def -Force
           $h = Get-Content upstream/src/include/RHVoice.h -Raw
@@ -45,7 +46,7 @@ jobs:
         run: |
           scons -j2
           Get-ChildItem build -Recurse -Filter RHVoice.dll | Select-Object FullName, Length
-      - name: Assemble add-on with embedded Luna + Leticia + Beatriz + pt-BR
+      - name: Assemble add-on with embedded Beatriz + Luna + Leticia + pt-BR
         shell: pwsh
         run: |
           $pkg = "pkg"

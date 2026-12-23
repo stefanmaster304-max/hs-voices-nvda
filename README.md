@@ -1,7 +1,7 @@
 # HS Voices para NVDA
 
 Complemento do NVDA com as vozes abertas em português do projeto HS Voices,
-tudo embutido num pacote só: **Luna**, **Letícia** e **Beatriz** (HTS), com o volume das três igualado por medição,, idioma pt-BR e o
+tudo embutido num pacote só: **Beatriz** (principal, a nossa segunda voz desenvolvida por nós), **Luna** e **Letícia** (HTS), idioma pt-BR e o
 motor RHVoice (DLL x86 e x64, para NVDA antigo e novo).
 
 - Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume
