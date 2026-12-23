@@ -34,6 +34,11 @@ jobs:
           Copy-Item hs/native/include/core/str_hts_engine_impl.hpp upstream/src/include/core/str_hts_engine_impl.hpp -Force
           Copy-Item hs/native/include/core/utterance.hpp upstream/src/include/core/utterance.hpp -Force
           Copy-Item hs/native/include/core/limiter.hpp upstream/src/include/core/limiter.hpp -Force
+          Copy-Item hs/native/core/limiter.cpp upstream/src/core/limiter.cpp -Force
+          Copy-Item hs/native/core/hts_engine_impl.cpp upstream/src/core/hts_engine_impl.cpp -Force
+          Copy-Item hs/native/include/core/hts_engine_impl.hpp upstream/src/include/core/hts_engine_impl.hpp -Force
+          Copy-Item hs/native/core/hts_vocoder_wrapper.cpp upstream/src/core/hts_vocoder_wrapper.cpp -Force
+          Copy-Item hs/native/include/core/hts_vocoder_wrapper.hpp upstream/src/include/core/hts_vocoder_wrapper.hpp -Force
           Copy-Item native/lib.cpp upstream/src/lib/lib.cpp -Force
           Copy-Item native/lib.def upstream/src/lib/lib.def -Force
           $h = Get-Content upstream/src/include/RHVoice.h -Raw
