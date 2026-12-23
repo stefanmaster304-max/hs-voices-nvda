@@ -561,45 +561,8 @@ def _reload_dictionary_if_changed():
     _HS_DICT_FIRST_WORDS = {w.split()[0].split("-")[0] for w in _HS_DICT}
 
 
-# Foreign/tech words whose final letter the frontend nearly swallows
-# (Jardel: "feed" lost its final sound). A user dictionary entry for
-# the same word always wins.
-_HS_PRONUNCIATIONS = {
-    "feed": "fídi",
-    "headset": "rédseti",
-    "notebook": "noutibúqui",
-    "download": "dáuloudi",
-    "upload": "aploudi",
-    "bluetooth": "blutufi",
-    "smartphone": "esmartifouni",
-    "internet": "internéti",
-    "site": "saiti",
-    "link": "linqui",
-    "mouse": "máusi",
-    "touch": "tátchi",
-    "chat": "tchéti",
-    "check": "tchéqui",
-    "backup": "béquipi",
-    "setup": "sétapi",
-    "login": "lógui",
-    "podcast": "pódicasti",
-    "streaming": "estrímingui",
-    "software": "sóftuer",
-    "hardware": "rárduer",
-    "update": "apdeiti",
-    "feedback": "fidibéqui",
-    "wifi": "uaifai",
-    "wi-fi": "uaifai",
-}
-_HS_PRON_PATTERN = re.compile(
-    r"(?<![\w\u00c0-\u00ff])(" + "|".join(re.escape(w) for w in sorted(_HS_PRONUNCIATIONS, key=len, reverse=True)) + r")(?![\w\u00c0-\u00ff])",
-    re.IGNORECASE)
-
-
 def _apply_hs_dictionary(text):
     _reload_dictionary_if_changed()
-    text = _HS_PRON_PATTERN.sub(
-        lambda m: _HS_DICT.get(m.group(1).lower(), _HS_PRONUNCIATIONS[m.group(1).lower()]), text)
     if _HS_DICT_PATTERN is None:
         return text
     if not any(w.lower() in _HS_DICT_FIRST_WORDS
