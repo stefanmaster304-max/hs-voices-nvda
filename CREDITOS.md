@@ -24,6 +24,11 @@
   sintético Kokoro pt-BR Canora, Apache-2.0) em direção a gravações
   de Jardel feitas e autorizadas por ele; nenhuma gravação bruta dele
   é distribuída.
+- **Julie**: voz de uma amiga do Jardel, modelo HTS adaptado pela
+  equipe HS Voices sobre a base da voz Luna (modelo nosso, treinado
+  do LuaNovaDataset, MIT) em direção a gravações dela autorizadas
+  por ela para este projeto, com o ritmo de fala dela; nenhuma
+  gravação bruta dela é distribuída.
 - **Idioma pt-BR**: dados do RHVoice/F123, com os créditos originais.
 - **HS Voices**: Jardel e Pablo Henrique Silva (diretores), Ana
   (programação). Projeto Projetos HS.

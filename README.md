@@ -1,7 +1,7 @@
 # HS Voices para NVDA
 
 Complemento do NVDA com as vozes abertas em português do projeto HS Voices,
-tudo embutido num pacote só: **Beatriz** (principal), **Letícia**, **Rafael**, **Fábio** e **John** (a nossa mais nova voz desenvolvida por nós, a voz do próprio desenvolvedor Jardel) (HTS), idioma pt-BR e o
+tudo embutido num pacote só: **Beatriz** (principal), **Letícia**, **Rafael**, **Fábio**, **John** (a voz do próprio desenvolvedor Jardel) e **Julie** (a nossa mais nova voz desenvolvida por nós) (HTS), idioma pt-BR e o
 motor RHVoice (DLL x86 e x64, para NVDA antigo e novo).
 
 - Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume
@@ -33,4 +33,4 @@ repositório do aplicativo Android. Tags `v*` publicam release.
 GPL-3.0-or-later. Créditos completos em [CREDITOS.md](CREDITOS.md):
 RHVoice (Olga Yakovleva e equipe), Luna/LuaNovaDataset (MIT),
 Letícia-F123 (Olga Yakovleva e Fernando H. F. Botelho, CC BY-SA 4.0) e
-Beatriz, Rafael e Fábio (corpus sintético Kokoro pt-BR Canora, Apache-2.0) e John (voz do desenvolvedor Jardel, adaptada a partir do Rafael).
+Beatriz, Rafael e Fábio (corpus sintético Kokoro pt-BR Canora, Apache-2.0), John (voz do desenvolvedor Jardel, adaptada a partir do Rafael) e Julie (voz de uma amiga do Jardel, autorizada por ela, adaptada sobre a base Luna/LuaNovaDataset, MIT).
