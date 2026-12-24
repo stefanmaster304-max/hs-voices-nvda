@@ -19,6 +19,11 @@
 - **Fábio**: voz HTS treinada pela equipe HS Voices a partir de corpus
   sintético gerado com a voz Santa do Kokoro pt-BR (Canora), Apache-2.0,
   sem clonagem de pessoa real.
+- **John**: a voz do próprio desenvolvedor Jardel, modelo HTS
+  adaptado pela equipe HS Voices a partir da voz Rafael (corpus
+  sintético Kokoro pt-BR Canora, Apache-2.0) em direção a gravações
+  de Jardel feitas e autorizadas por ele; nenhuma gravação bruta dele
+  é distribuída.
 - **Idioma pt-BR**: dados do RHVoice/F123, com os créditos originais.
 - **HS Voices**: Jardel e Pablo Henrique Silva (diretores), Ana
   (programação). Projeto Projetos HS.
