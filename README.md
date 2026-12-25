@@ -33,4 +33,4 @@ repositório do aplicativo Android. Tags `v*` publicam release.
 GPL-3.0-or-later. Créditos completos em [CREDITOS.md](CREDITOS.md):
 RHVoice (Olga Yakovleva e equipe), Luna/LuaNovaDataset (MIT),
 Letícia-F123 (Olga Yakovleva e Fernando H. F. Botelho, CC BY-SA 4.0) e
-Beatriz, Rafael e Fábio (corpus sintético Kokoro pt-BR Canora, Apache-2.0), John (voz do desenvolvedor Jardel, adaptada a partir do Rafael) e Julie (voz de uma amiga do Jardel, autorizada por ela, adaptada sobre a base Luna/LuaNovaDataset, MIT).
+Beatriz, Rafael e Fábio (corpus sintético Kokoro pt-BR Canora, Apache-2.0), John (voz do desenvolvedor Jardel, adaptada a partir do Rafael) e Julie (voz de uma amiga do Jardel, autorizada por ela, treinada pela equipe HS Voices).
