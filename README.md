@@ -1,7 +1,7 @@
 # HS Voices para NVDA
 
 Complemento do NVDA com as vozes abertas em português do projeto HS Voices,
-tudo embutido num pacote só: **Beatriz** (principal), **Letícia**, **Rafael**, **Fábio**, **John** (a voz do próprio desenvolvedor Jardel) e **Julie** (a nossa mais nova voz desenvolvida por nós) (HTS), idioma pt-BR e o
+tudo embutido num pacote só: **Beatriz combinada/enriquecida** (principal, nova versão combinada com corpus enriquecido), **Letícia**, **Rafael**, **Fábio**, **John** (a voz do próprio desenvolvedor Jardel) e **Julie** (a nossa mais nova voz desenvolvida por nós) (HTS), idioma pt-BR e o
 motor RHVoice (DLL x86 e x64, para NVDA antigo e novo).
 
 - Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume

@@ -62,7 +62,7 @@ jobs:
           Copy-Item upstream/build/windows/x86_64/lib/RHVoice.dll "$drv/lib/x64/RHVoice.dll"
           Copy-Item hs/app/src/main/assets/languages/Brazilian-Portuguese "$drv/data/languages/Brazilian-Portuguese" -Recurse
           Copy-Item hs/app/src/main/assets/voices/leticia "$drv/data/voices/leticia" -Recurse
-          Copy-Item hs/app/src/main/assets/voices/beatriz "$drv/data/voices/beatriz" -Recurse
+          Copy-Item voices/beatriz "$drv/data/voices/beatriz" -Recurse
           Copy-Item hs/app/src/main/assets/voices/rafael "$drv/data/voices/rafael" -Recurse
           Copy-Item hs/app/src/main/assets/voices/fabio "$drv/data/voices/fabio" -Recurse
           Copy-Item hs/app/src/main/assets/voices/john "$drv/data/voices/john" -Recurse
