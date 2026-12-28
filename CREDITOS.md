@@ -28,6 +28,10 @@
   equipe HS Voices a partir de corpus sintético gerado com o
   VoxCPM2 (OpenBMB) a partir de gravações dela autorizadas por ela
   para este projeto; nenhuma gravação bruta dela é distribuída.
+- **Alice, Ana e Sara**: novas vozes desenvolvidas pela equipe
+  HS Voices, derivadas da Letícia-F123 (Olga Yakovleva e Fernando
+  H. F. Botelho), CC BY-SA 4.0. As vozes continuam sob CC BY-SA
+  dentro do pacote.
 - **Idioma pt-BR**: dados do RHVoice/F123, com os créditos originais.
 - **HS Voices**: Jardel e Pablo Henrique Silva (diretores), Ana
   (programação). Projeto Projetos HS.
