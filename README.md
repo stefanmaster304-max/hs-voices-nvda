@@ -1,8 +1,8 @@
 # HS Voices para NVDA
 
 Complemento do NVDA com as vozes abertas em português do projeto HS Voices,
-tudo embutido num pacote só: **Letícia** (principal e padrão) e **Alice**,
-voz nova de treinamento direto desenvolvida pela equipe (HTS), idioma
+tudo embutido num pacote só: **Alice** (principal e padrão, voz nova de
+treinamento direto desenvolvida pela equipe) e **Letícia** (HTS), idioma
 pt-BR e o motor RHVoice (DLL x86 e x64, para NVDA antigo e novo). Desde a
 versão 0.29 (2026-12-29) o complemento traz somente essas duas vozes: as
 demais foram retiradas e as novas vozes serão retreinadas por treinamento

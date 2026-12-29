@@ -688,11 +688,11 @@ class SynthDriver(SynthDriver):
             self.__profiles.append(name)
             if (self.__profile is None) and self.__languages_match(nvda_language, self.__voice_languages[name.split("+")[0]]):
                 self.__profile = name
-        # 0.29: only Leticia (default) and Alice ship; a saved profile
+        # 0.29: only Alice (default) and Leticia ship; a saved profile
         # of a removed voice is not in __profiles, so NVDA falls back
         # to this default.
-        if "Letícia" in self.__profiles:
-            self.__profile = "Letícia"
+        if "Alice" in self.__profiles:
+            self.__profile = "Alice"
         elif self.__profile is None:
             self.__profile = self.__profiles[0]
         self.__rate = 50
