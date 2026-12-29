@@ -1,8 +1,12 @@
 # HS Voices para NVDA
 
 Complemento do NVDA com as vozes abertas em português do projeto HS Voices,
-tudo embutido num pacote só: **Beatriz combinada/enriquecida** (principal, nova versão combinada com corpus enriquecido), **Letícia**, **Rafael**, **Fábio**, **John** (a voz do próprio desenvolvedor Jardel) **Julie** e as novas vozes **Alice**, **Ana** e **Sara** desenvolvidas por nós (HTS), idioma pt-BR e o
-motor RHVoice (DLL x86 e x64, para NVDA antigo e novo).
+tudo embutido num pacote só: **Letícia** (principal e padrão) e **Alice**,
+voz nova de treinamento direto desenvolvida pela equipe (HTS), idioma
+pt-BR e o motor RHVoice (DLL x86 e x64, para NVDA antigo e novo). Desde a
+versão 0.29 (2026-12-29) o complemento traz somente essas duas vozes: as
+demais foram retiradas e as novas vozes serão retreinadas por treinamento
+direto.
 
 - Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume
   e **pausas** (porcentagem do normal, já encurtadas por padrão em 54% —
@@ -31,6 +35,6 @@ repositório do aplicativo Android. Tags `v*` publicam release.
 ## Licenças
 
 GPL-3.0-or-later. Créditos completos em [CREDITOS.md](CREDITOS.md):
-RHVoice (Olga Yakovleva e equipe), Luna/LuaNovaDataset (MIT),
-Letícia-F123 (Olga Yakovleva e Fernando H. F. Botelho, CC BY-SA 4.0) e
-Beatriz, Rafael e Fábio (corpus sintético Kokoro pt-BR Canora, Apache-2.0), John (voz do desenvolvedor Jardel, adaptada a partir do Rafael), Julie (voz de uma amiga do Jardel, autorizada por ela, treinada pela equipe HS Voices) e Alice, Ana e Sara (novas vozes desenvolvidas pela equipe HS Voices, derivadas da Letícia-F123, CC BY-SA 4.0, créditos a Olga Yakovleva e Fernando H. F. Botelho).
+RHVoice (Olga Yakovleva e equipe), Letícia-F123 (Olga Yakovleva e
+Fernando H. F. Botelho, CC BY-SA 4.0) e Alice (treinamento direto da
+equipe HS Voices, sem base Letícia-F123).
