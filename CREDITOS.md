@@ -10,10 +10,14 @@
   de treinamento direto a partir de corpus sintético em português
   brasileiro gerado pela equipe (55,2 minutos alinhados), sem base
   Letícia-F123 e sem adaptação sobre outra voz.
-- **Vozes retiradas na 0.29** (Beatriz, Rafael, Fábio, John, Julie, Ana
-  e Sara): não fazem parte desta versão; Ana e Sara serão retreinadas
-  por treinamento direto. Créditos históricos no histórico do
-  repositório.
+- **Sara**: voz nova desenvolvida pela equipe HS Voices, modelo HTS
+  de treinamento direto a partir de corpus sintético em português
+  brasileiro gerado pela equipe (51,5 minutos alinhados), sem base
+  Letícia-F123 e sem adaptação sobre outra voz. Aprovada por Jardel
+  em 2026-12-30.
+- **Vozes retiradas na 0.29** (Beatriz, Rafael, Fábio, John, Julie e
+  Ana): não fazem parte desta versão. Créditos históricos no
+  histórico do repositório.
 - **Idioma pt-BR**: dados do RHVoice/F123, com os créditos originais.
 - **HS Voices**: Jardel e Pablo Henrique Silva (diretores), Ana
   (programação). Projeto Projetos HS.
