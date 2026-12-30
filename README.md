@@ -2,10 +2,11 @@
 
 Complemento do NVDA com as vozes abertas em português do projeto HS Voices,
 tudo embutido num pacote só: **Alice** (principal e padrão, voz nova de
-treinamento direto desenvolvida pela equipe), **Sara** (voz nova de
-treinamento direto da equipe) e **Letícia** (HTS), idioma pt-BR e o motor
-RHVoice (DLL x86 e x64, para NVDA antigo e novo). Desde a versão 0.30
-(2026-12-30) o complemento traz somente essas três vozes.
+treinamento direto desenvolvida pela equipe), **Sara** e **Elisa**
+(vozes novas de treinamento direto da equipe) e **Letícia** (HTS),
+idioma pt-BR e o motor RHVoice (DLL x86 e x64, para NVDA antigo e
+novo). Desde a versão 0.31 (2026-12-30) o complemento traz somente
+essas quatro vozes.
 
 - Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume
   e **pausas** (porcentagem do normal, já encurtadas por padrão em 54% —
@@ -35,5 +36,6 @@ repositório do aplicativo Android. Tags `v*` publicam release.
 
 GPL-3.0-or-later. Créditos completos em [CREDITOS.md](CREDITOS.md):
 RHVoice (Olga Yakovleva e equipe), Letícia-F123 (Olga Yakovleva e
-Fernando H. F. Botelho, CC BY-SA 4.0), Alice e Sara (treinamento direto
+Fernando H. F. Botelho, CC BY-SA 4.0), Alice, Sara e Elisa
+(treinamento direto
 da equipe HS Voices, sem base Letícia-F123).
