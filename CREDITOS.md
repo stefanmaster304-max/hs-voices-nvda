@@ -28,6 +28,12 @@
   Letícia-F123 e sem adaptação sobre outra voz, com a respiração
   das pausas removida e proteção contra cortes no começo das
   palavras. Aprovada por Jardel em 2026-12-30.
+- **Anne**: voz nova desenvolvida pela equipe HS Voices, modelo HTS
+  de treinamento direto a partir de corpus sintético em português
+  brasileiro gerado pela equipe (52,7 minutos alinhados), sem base
+  Letícia-F123 e sem adaptação sobre outra voz, com a respiração
+  das pausas removida (não respira, só fala). Aprovada por Jardel em
+  2026-12-30.
 - **Vozes retiradas na 0.29** (Beatriz, Rafael, Fábio, John e
   Ana): não fazem parte desta versão. Créditos históricos no
   histórico do repositório.
