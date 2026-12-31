@@ -408,7 +408,7 @@ class SpeakText:
             punctuation_list=None,
             capitals_mode=RHVoice_capitals_mode.default,
             flags=0,
-            pause_factor=0.54
+            pause_factor=0.47
         )
 
     def set_rate(self, rate):
@@ -688,7 +688,7 @@ class SynthDriver(SynthDriver):
             self.__profiles.append(name)
             if (self.__profile is None) and self.__languages_match(nvda_language, self.__voice_languages[name.split("+")[0]]):
                 self.__profile = name
-        # 0.34: only Alice (default), Sara, Elisa, Julie, Anne, Luna and Leticia ship; a saved profile
+        # 0.35: only Alice (default), Sara, Elisa, Julie, Anne, Luna, Helena and Leticia ship; a saved profile
         # of a removed voice is not in __profiles, so NVDA falls back
         # to this default.
         if "Alice" in self.__profiles:
@@ -699,7 +699,7 @@ class SynthDriver(SynthDriver):
         self.__pitch = 50
         self.__volume = 50
         self.__rate_boost = False
-        self.__pause_percent = 54
+        self.__pause_percent = 47  # 0.35: ~12% shorter pauses than 54 (Jardel, 2026-12-31)
         self.__tts_queue = queue.Queue()
         self.__tts_thread = TTSThread(self.__tts_queue)
         self.__tts_thread.start()
