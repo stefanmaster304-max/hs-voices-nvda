@@ -34,6 +34,12 @@
   Letícia-F123 e sem adaptação sobre outra voz, com a respiração
   das pausas removida (não respira, só fala). Aprovada por Jardel em
   2026-12-30.
+- **Luna**: a primeira voz do HS Voices, de volta na versão 0.34
+  (2026-12-31) com modelo novo de treinamento direto (piloto de
+  728 trechos, 49,0 minutos alinhados) a partir do LuaNovaDataset,
+  de oProfM, sob a licença MIT, sem base Letícia-F123 e sem
+  adaptação sobre outra voz, com a respiração das pausas removida
+  (não respira, só fala). Aprovada por Jardel em 2026-12-31.
 - **Vozes retiradas na 0.29** (Beatriz, Rafael, Fábio, John e
   Ana): não fazem parte desta versão. Créditos históricos no
   histórico do repositório.
