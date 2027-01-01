@@ -51,7 +51,7 @@ jobs:
         run: |
           scons -j2
           Get-ChildItem build -Recurse -Filter RHVoice.dll | Select-Object FullName, Length
-      - name: Assemble add-on with embedded Leticia + Alice + Sara + Elisa + Julie + Anne + Luna + Helena + Clara + pt-BR
+      - name: Assemble add-on with embedded Leticia + Alice + Sara + Elisa + Julie + Anne + Luna + Helena + Clara + Marta + pt-BR
         shell: pwsh
         run: |
           $pkg = "pkg"
@@ -70,6 +70,7 @@ jobs:
           Copy-Item hs/app/src/main/assets/voices/luna "$drv/data/voices/luna" -Recurse
           Copy-Item hs/app/src/main/assets/voices/helena "$drv/data/voices/helena" -Recurse
           Copy-Item hs/app/src/main/assets/voices/clara "$drv/data/voices/clara" -Recurse
+          Copy-Item hs/app/src/main/assets/voices/marta "$drv/data/voices/marta" -Recurse
           Copy-Item README.md, LICENSE.md, CREDITOS.md $pkg
           if ($env:GITHUB_REF -like "refs/tags/v*") {
             $version = $env:GITHUB_REF -replace "refs/tags/v", ""
