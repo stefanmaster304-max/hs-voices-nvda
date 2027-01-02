@@ -65,6 +65,13 @@
   das pausas removida (não respira, só fala) e conferência de
   pronúncia no corpus. Aprovada por Jardel em 2027-01-01, incluída
   na versão 0.38.
+- **Gabriel**: voz masculina nova desenvolvida pela equipe HS Voices,
+  modelo HTS de treinamento direto a partir de corpus sintético
+  gerado pela equipe (554 trechos, 64,2 minutos alinhados), sem base
+  Letícia-F123 e sem adaptação sobre outra voz, com a respiração
+  das pausas removida (não respira, só fala) e conferência de
+  pronúncia no corpus. Aprovada por Jardel em 2027-01-02, incluída
+  na versão 0.39.
 - **Vozes retiradas na 0.29** (Beatriz, Rafael, Fábio, John e
   Ana): não fazem parte desta versão. Créditos históricos no
   histórico do repositório.
