@@ -7,11 +7,11 @@ treinamento direto desenvolvida pela equipe), **Sara** e **Elisa**
 de uma amiga da equipe, que autorizou o uso, treinamento direto),
 **Anne** (voz nova de treinamento direto da equipe), **Luna** (a primeira
 voz do HS Voices, de volta com modelo novo de treinamento direto a partir
-do LuaNovaDataset, MIT), **Helena**, **Clara** e **Marta** (vozes novas de
+do LuaNovaDataset, MIT), **Helena**, **Clara**, **Marta** e **Enzo** (vozes novas de
 treinamento direto da equipe) e **Letícia** (HTS),
 idioma pt-BR e o motor RHVoice (DLL x86 e x64, para NVDA antigo e
-novo). Desde a versão 0.37 (2027-01-01) o complemento traz somente
-essas dez vozes.
+novo). Desde a versão 0.38 (2027-01-01) o complemento traz somente
+essas onze vozes.
 
 - Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume
   e **pausas** (porcentagem do normal, já encurtadas por padrão em 47% —
@@ -41,7 +41,7 @@ repositório do aplicativo Android. Tags `v*` publicam release.
 
 GPL-3.0-or-later. Créditos completos em [CREDITOS.md](CREDITOS.md):
 RHVoice (Olga Yakovleva e equipe), Letícia-F123 (Olga Yakovleva e
-Fernando H. F. Botelho, CC BY-SA 4.0), Alice, Sara, Elisa, Anne, Helena, Clara e Marta
+Fernando H. F. Botelho, CC BY-SA 4.0), Alice, Sara, Elisa, Anne, Helena, Clara, Marta e Enzo
 (treinamento direto
 da equipe HS Voices, sem base Letícia-F123), Julie (voz
 autorizada de uma amiga da equipe, treinamento direto) e Luna
